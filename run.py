@@ -27,7 +27,14 @@ async def grt_help(message: Message):
 async def hi(message: Message):
     await message.answer("Hiiiii")
 
+@dp.message(F.photo)
+async def get_ph(message: Message):
+    await message.answer(f"ID photo: {message.photo[-1].file_id}")
 
+@dp.message(Command("get_photo"))
+async def give_ph(message: Message):
+    await message.answer_photo(photo="AgACAgIAAxkBAANMaS3tSzuEIMjfJoKz5wSwxAYyTCYAArkLaxuPRnBJTPfjKiOi6NABAAMCAAN5AAM2BA",
+                               caption="its photo")
 
 async def main():
     await dp.start_polling(bot)
